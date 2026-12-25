@@ -12,7 +12,7 @@ RUN /opt/venv/bin/pip install --no-index --find-links=vendor/dist -r requirement
 ENV PATH="/opt/venv/bin:$PATH"
 
 COPY gpt-2/ ./gpt-2
-COPY econstormodel/ ./gpt-2/models/econstormodel/
+COPY --chown=1000:1000 econstormodel/ ./gpt-2/models/econstormodel/
 
 WORKDIR /app/gpt-2
 
