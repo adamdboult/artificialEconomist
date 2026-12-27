@@ -1,86 +1,34 @@
-// Called to periodically poll the server for a response
-function waitForStatus(id) {
-  let count = 0;
+const submit = document.getElementById("submitButton");
+const question = document.getElementById("question");
+const answer = document.getElementById("questionResponse");
 
-  const restartCheck = setInterval(() => {
-    count++;
-    console.log("Polling /check_answer, count =", count);
-
-    // Build a URL-encoded body: id=someUniqueId
-    const formData = new URLSearchParams();
-    formData.append("id", id);
-
-    fetch("check_answer", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: formData.toString(),
-    })
-      .then((response) => response.text())
-      .then((result) => {
-        console.log("Result from /check_answer:", result);
-
-        if (result !== "BBnoresponse") {
-          document.getElementById("questionResponse").textContent = result;
-          document.getElementById("submitButton").style.display =
-            "inline-block";
-          document.getElementById("waitButton").style.display = "none";
-
-          // Stop polling since we have a response
-          clearInterval(restartCheck);
-        }
-      })
-      .catch((error) => {
-        console.error("Error calling /check_answer:", error);
-      });
-  }, 10000); // check every 10 seconds
+async function post(path, fields) {
+  const response = await fetch(path, {
+    method: "POST",
+    body: new URLSearchParams(fields),
+  });
+  if (!response.ok) throw new Error("Request failed. Please try again.");
+  return response.text();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Grab references to elements
-  const questionField = document.getElementById("question");
-  const submitButton = document.getElementById("submitButton");
-  const waitButton = document.getElementById("waitButton");
-  const responseHeader = document.getElementById("questionResponseHeader");
-  const responseDiv = document.getElementById("questionResponse");
-
-  // Hide the wait button initially
-  waitButton.style.display = "none";
-
-  // When the user clicks “Submit”
-  submitButton.addEventListener("click", () => {
-    // Get the user’s question from the textarea
-    const question = questionField.value;
-    console.log("User question:", question);
-
-    // Show the user that we’re waiting
-    submitButton.style.display = "none";
-    waitButton.style.display = "inline-block";
-
-    responseHeader.textContent = question;
-    responseDiv.textContent = "Please wait...";
-
-    // Build a URL-encoded body with question=theUserQuestion
-    const formData = new URLSearchParams();
-    formData.append("question", question);
-
-    // Hit the /submit_question endpoint
-    fetch("submit_question", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: formData.toString(),
-    })
-      .then((response) => response.text())
-      .then((id) => {
-        console.log("Got ID from /submit_question:", id);
-        // Now poll /check_answer
-        waitForStatus(id);
-      })
-      .catch((error) => {
-        console.error("Error calling /submit_question:", error);
-      });
-  });
-});
+submit.onclick = async () => {
+  submit.disabled = true;
+  submit.textContent = "Please wait";
+  document.getElementById("questionResponseHeader").textContent =
+    question.value;
+  answer.textContent = "Please wait...";
+  try {
+    const id = await post("submit_question", { question: question.value });
+    let result;
+    do {
+      await new Promise((resolve) => setTimeout(resolve, 10000));
+      result = await post("check_answer", { id });
+    } while (result === "BBnoresponse");
+    answer.textContent = result;
+  } catch (error) {
+    answer.textContent = error.message;
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "Ask question";
+  }
+};
