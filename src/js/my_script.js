@@ -22,11 +22,7 @@ function waitForStatus(id) {
         console.log("Result from /check_answer:", result);
 
         if (result !== "BBnoresponse") {
-          // Replace newlines with <br> for display
-          const newResult = result.replace(/\n/g, "<br/>");
-
-          // Update the UI
-          document.getElementById("questionResponse").innerHTML = newResult;
+          document.getElementById("questionResponse").textContent = result;
           document.getElementById("submitButton").style.display =
             "inline-block";
           document.getElementById("waitButton").style.display = "none";
@@ -63,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     waitButton.style.display = "inline-block";
 
     responseHeader.textContent = question;
-    responseDiv.innerHTML = "<i>Please wait...</i>";
+    responseDiv.textContent = "Please wait...";
 
     // Build a URL-encoded body with question=theUserQuestion
     const formData = new URLSearchParams();

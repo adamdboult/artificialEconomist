@@ -7,35 +7,31 @@ html(lang="en")
 
 		title Artificial Economist
 
-		link(rel="stylesheet", href="/packages/bootstrap/css/bootstrap.css")
-		script(src="/packages/bootstrap/js/bootstrap.bundle.js")
+		link(rel="stylesheet", href="/site.css")
 
 	body
-		nav.navbar.navbar-expand-lg.navbar-dark.bg-primary
-			a.navbar-brand(href='/') Artificial Economist
-			button.navbar-toggler(type="button", data-bs-toggle="collapse", data-bs-target="#navbarNavAltMarkup", aria-controls="navbarNavAltMarkup", aria-expanded="false", aria-label="Toggle navigation")
-				span.navbar-toggler-icon
-			div.collapse.navbar-collapse#navbarNavAltMarkup
-				ul.navbar-nav
-					li.nav-item
-						a.nav-link(href="/examples") Examples
-					li.nav-item
-						a.nav-link(href="/about") About
-					li.nav-item.dropdown
-						a.nav-link.dropdown-toggle(href="#", role="button", data-bs-toggle="dropdown", aria-expanded="false") Other projects
-						ul.dropdown-menu
+		nav.site-nav(aria-label="Main")
+			a.brand(href='/') Artificial Economist
+			ul
+				li
+					a(href="/examples") Examples
+				li
+					a(href="/about") About
+				li
+					details(name="navigation")
+						summary Other projects
+						ul.menu
 							li
-								a.dropdown-item(href="https://www.economoose.com") Economoose.com
+								a(href="https://www.economoose.com") Economoose.com
 							li
-								a.dropdown-item(href="https://www.yetipredict.com") YetiPredict.com
-				ul.navbar-nav.ml-auto
-					li.nav-item
-						a.nav-link(href="https://www.bou.lt") Bou.lt
-					li.nav-item
-						a.nav-link(href="https://github.com/adamdboult/") GitHub
-					li.nav-item
-						a.nav-link(href="https://www.linkedin.com/in/adamdboult") LinkedIn
-
+								a(href="https://www.yetipredict.com") YetiPredict.com
+			ul
+				li
+					a(href="https://www.bou.lt") Bou.lt
+				li
+					a(href="https://github.com/adamdboult/") GitHub
+				li
+					a(href="https://www.linkedin.com/in/adamdboult") LinkedIn
 		.container
 			block content
 

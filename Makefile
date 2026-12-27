@@ -74,17 +74,12 @@ favicon:
 	cp -R ./src/img/compiled/. ./public
 
 packages:
-	mkdir ./public/packages/
-	cp -R ./node_modules/bootstrap/dist/. ./public/packages/bootstrap
-	#cp -R ./node_modules/jquery/dist/. ./public/packages/jquery
+	cp src/site.css public/site.css
 
 scripts:
 	mkdir ./public/js/
 	cp -R ./src/js/. ./public/js
       
-#styles:
-#	mkdir ./public/css/
-#	cp -R./src/styles/. ./public/css
 install: install_python install_nodejs
 	
 install_python:

@@ -1,0 +1,112 @@
+:root {
+  --blue: #1254a3;
+  --ink: #192b41;
+  --line: #ced9e5;
+  --wash: #f1f6fb;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding-bottom: 3rem; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+a { color: var(--blue); text-underline-offset: .17em; }
+a:hover { text-decoration-thickness: .13em; }
+:focus-visible { outline: 3px solid #cc6900; outline-offset: 3px; }
+h1, h2, h3, h4 { margin: .75em 0 .45em; line-height: 1.2; font-weight: 650; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -.035em; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.1rem; }
+p { margin: 0 0 1em; }
+.lead { font-size: 1.2rem; color: #435770; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+.container, .container-fluid { max-width: 76rem; margin: auto; padding-inline: clamp(1rem, 3vw, 2.5rem); }
+.container-fluid { max-width: none; }
+.container :is(.container, .container-fluid) { padding: 0; }
+summary { cursor: pointer; }
+
+/* Let links wrap on narrow screens. Native disclosures also work without scripts. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem 1.5rem;
+  padding: .6rem clamp(1rem, 3vw, 2.5rem);
+  background: var(--blue);
+  color: white;
+}
+.site-nav a { color: inherit; text-decoration: none; }
+.site-nav :is(a, summary):hover { text-decoration: underline; }
+.site-nav :focus-visible { outline-color: #ffd166; }
+.brand { font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; }
+.site-nav > ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; }
+.site-nav > ul:last-child { margin-left: auto; }
+.site-nav :is(a, summary) { padding-block: .5rem; }
+.site-nav a { display: block; }
+.site-nav details { position: relative; }
+.site-nav .menu {
+  position: absolute;
+  z-index: 10;
+  width: max-content;
+  max-width: min(22rem, 92vw);
+  max-height: 60vh;
+  overflow: auto;
+  padding: .45rem;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  box-shadow: 0 .5rem 1rem #102a4420;
+}
+.menu a { padding-inline: .8rem; }
+.menu a:hover, .menu a:focus-visible { background: var(--wash); }
+@media (max-width: 60rem) {
+  .site-nav > ul { width: 100%; }
+  .site-nav li:has(details[open]) { width: 100%; }
+  .site-nav .menu { position: static; width: 100%; }
+}
+
+label, .d-block { display: block; font-weight: 550; }
+input, textarea, select, button { font: inherit; color: inherit; }
+input:not([type=submit], [type=checkbox], [type=radio]), textarea, select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: .35rem 0 1rem;
+  padding: .5rem .65rem;
+  background: white;
+  border: 1px solid #8395aa;
+  border-radius: .35rem;
+  font-weight: 400;
+}
+textarea { resize: vertical; }
+button, .btn, input[type=submit] {
+  display: inline-block;
+  margin: .2rem .25rem .2rem 0;
+  padding: .5rem .85rem;
+  border: 0;
+  border-radius: .35rem;
+  background: var(--blue);
+  color: white;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-sm, .btn-xs { padding: .35rem .6rem; font-size: .9rem; }
+.btn-danger { background: #ab2835; }
+.btn-success { background: #14704d; }
+.btn-info { background: #09677a; }
+.btn-warning { background: #ffc755; color: var(--ink); }
+.btn-secondary, .btn-default { background: #475b70; }
+:is(button, .btn, input[type=submit]):hover { filter: brightness(.92); }
+button:disabled { opacity: .55; cursor: default; }
+
+.container { max-width: 58rem; }
+#questionResponse { white-space: pre-wrap; }
+.card-body:has(#questionResponse:not(:empty)) {
+  background: var(--wash);
+  padding: .5rem 1.5rem 1rem;
+  border-radius: .5rem;
+}
