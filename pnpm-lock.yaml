@@ -7,9 +7,6 @@ settings:
 importers:
   .:
     dependencies:
-      bootstrap:
-        specifier: ^5.3.9
-        version: 5.3.9(@popperjs/core@2.11.8)
       express:
         specifier: ^4.22.3
         version: 4.22.3
@@ -184,12 +181,6 @@ packages:
         integrity: sha512-yImKTTk4NWb4y8fUMg7tIQ6IZ3my4IFv3WatQzvW6wniBrMcD5kyfPzM8xo00aZsFYLFPTb3vLrTVKJEGf9B3w==,
       }
 
-  "@popperjs/core@2.11.8":
-    resolution:
-      {
-        integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==,
-      }
-
   "@types/estree@1.0.11":
     resolution:
       {
@@ -301,14 +292,6 @@ packages:
         integrity: sha512-FISIQxV5u91Y9gvuFq3q/tA/qTqLJn3AhRcEvyozyhJTh5OBFFtv827AdHU7Rbyct4r+Ba1/99oFa1Y3yuFsdw==,
       }
     engines: { node: ">= 0.8", npm: 1.2.8000 || >= 1.4.16 }
-
-  bootstrap@5.3.9:
-    resolution:
-      {
-        integrity: sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==,
-      }
-    peerDependencies:
-      "@popperjs/core": ^2.11.8
 
   brace-expansion@1.1.22:
     resolution:
@@ -1595,8 +1578,6 @@ snapshots:
     dependencies:
       sparse-bitfield: 3.0.3
 
-  "@popperjs/core@2.11.8": {}
-
   "@types/estree@1.0.11": {}
 
   "@types/json-schema@7.0.15": {}
@@ -1661,10 +1642,6 @@ snapshots:
       unpipe: 1.0.0
     transitivePeerDependencies:
       - supports-color
-
-  bootstrap@5.3.9(@popperjs/core@2.11.8):
-    dependencies:
-      "@popperjs/core": 2.11.8
 
   brace-expansion@1.1.22:
     dependencies:
